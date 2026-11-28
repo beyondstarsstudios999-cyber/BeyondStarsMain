@@ -1549,9 +1549,13 @@ html{ scroll-behavior:smooth; }
 }
 .gallery-banner{ background:#0b0c0e; line-height:0; }
 .gallery-banner img{
-  display:block; width:100%;
-  aspect-ratio:16/9; max-height:78vh;
+  display:block; width:100%; height:auto;
+  aspect-ratio:1920/598;
   object-fit:cover; object-position:center;
+}
+@media (max-width:700px){
+  /* keep the "Gallery" word large and centred on phones */
+  .gallery-banner img{ aspect-ratio:16/9; }
 }
 .gallery-tabs{
   max-width:var(--maxw, 1180px);
