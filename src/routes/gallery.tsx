@@ -96,7 +96,7 @@ function Gallery() {
             src="/assets/gallery-banner.webp"
             alt="BeyondStars Studios gallery"
             width={1920}
-            height={1080}
+            height={598}
             fetchPriority="high"
           />
           <h1 className="visually-hidden">Gallery</h1>
