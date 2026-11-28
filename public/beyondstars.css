@@ -1583,3 +1583,37 @@ html{ scroll-behavior:smooth; }
   letter-spacing:.01em;
 }
 .gallery-category .gallery-grid{ margin-top:20px; }
+
+
+/* Portfolio banner with text on top */
+.portfolio-banner{ position:relative; background:#0b0c0e; line-height:0; overflow:hidden; }
+.portfolio-banner img{
+  display:block; width:100%; height:auto;
+  aspect-ratio:1920/598;
+  object-fit:cover; object-position:center;
+}
+.portfolio-banner-shade{
+  position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top, rgba(5,10,20,0.8) 0%, rgba(5,10,20,0.35) 28%, rgba(5,10,20,0) 55%);
+}
+.portfolio-banner-copy{
+  position:absolute; left:0; right:0; bottom:clamp(8px,1.8vw,26px);
+  padding:0 16px;
+  text-align:center; line-height:1.2;
+  color:#fff; text-shadow:0 2px 12px rgba(5,10,20,0.7);
+}
+.portfolio-banner-copy h1{
+  margin:0;
+  font:600 clamp(11px,1.5vw,20px)/1.1 'IBM Plex Mono',monospace;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:#F6BF45;
+}
+.portfolio-banner-copy p{
+  margin:clamp(3px,.6vw,8px) auto 0;
+  max-width:46em;
+  font:500 clamp(11px,1.7vw,22px)/1.35 'Inter',system-ui,sans-serif;
+  color:#fff;
+}
+@media (max-width:700px){
+  .portfolio-banner img{ aspect-ratio:16/9; }
+}
