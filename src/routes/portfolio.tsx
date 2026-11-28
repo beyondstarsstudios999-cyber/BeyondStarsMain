@@ -154,10 +154,17 @@ function Portfolio() {
       </header>
 
       <main className="portfolio-page">
-        <section className="portfolio-intro">
-          <div className="wrap">
-            <span className="kicker">BeyondStars Studios</span>
-            <h1 className="display">Creative by BeyondStars</h1>
+        <section className="portfolio-banner">
+          <img
+            src="/assets/portfolio-banner.webp"
+            alt="BeyondStars Studios portfolio"
+            width={1920}
+            height={598}
+            fetchPriority="high"
+          />
+          <div className="portfolio-banner-shade" aria-hidden="true" />
+          <div className="portfolio-banner-copy">
+            <h1>Creative by BeyondStars</h1>
             <p>Films, reels and visual stories made for brands, people and celebrations.</p>
           </div>
         </section>
