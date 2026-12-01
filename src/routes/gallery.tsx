@@ -91,15 +91,12 @@ function Gallery() {
       </header>
 
       <main>
-        <section className="gallery-banner">
-          <img
-            src="/assets/gallery-banner.webp"
-            alt="BeyondStars Studios gallery"
-            width={1920}
-            height={598}
-            fetchPriority="high"
-          />
-          <h1 className="visually-hidden">Gallery</h1>
+        <section className="svc-hero">
+          <div className="wrap">
+            <span className="kicker">BeyondStars Studios</span>
+            <h1 className="svc-title">Gallery</h1>
+            <p className="svc-tagline">Weddings, events and portraits from our shoots.</p>
+          </div>
         </section>
 
         <nav className="gallery-tabs" aria-label="Gallery categories">
