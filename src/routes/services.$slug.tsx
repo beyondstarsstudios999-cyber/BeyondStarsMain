@@ -47,7 +47,7 @@ function ServicePage() {
   const [details, setDetails] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
-  const [trap, setTrap] = useState("");
+  const [honey, setHoney] = useState("");
 
   const header = (
     <header className="site">
@@ -104,22 +104,29 @@ function ServicePage() {
   const validate = () => {
     if (!name.trim()) return "Please enter your name.";
     if (phone.replace(/\D/g, "").length < 9) return "Please enter a phone or WhatsApp number we can reach you on.";
+    if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) return "That email address doesn’t look right.";
     return "";
   };
 
-  const sendRequest = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
     const problem = validate();
     setError(problem);
     if (problem) return;
-    if (trap) return; // spam bots fill the hidden field
+    if (honey) {
+      // a bot filled the hidden field: pretend it worked
+      setStatus("sent");
+      return;
+    }
+
     setStatus("sending");
     try {
       const res = await fetch(FORMSPREE_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
-          _subject: `${service.title} request from ${name.trim()}`,
+          _subject: `${service.title} request — ${name.trim()}`,
           service: service.title,
           option: option || "Not specified",
           name: name.trim(),
@@ -127,9 +134,10 @@ function ServicePage() {
           email: email.trim(),
           date: date || "Not specified",
           details: details.trim() || "None",
+          page: typeof window !== "undefined" ? window.location.href : "",
         }),
       });
-      if (!res.ok) throw new Error("bad status");
+      if (!res.ok) throw new Error("Request failed");
       setStatus("sent");
       setName("");
       setPhone("");
@@ -138,7 +146,8 @@ function ServicePage() {
       setDate("");
       setDetails("");
     } catch {
-      setStatus("failed");
+      setStatus("idle");
+      setError("Sorry, that didn’t send. Please try again, or use the WhatsApp button instead.");
     }
   };
 
@@ -205,7 +214,7 @@ function ServicePage() {
               Fill in your details and send your request. We’ll come back to you with a quotation, usually within a day.
             </p>
 
-            <form className="svc-form" onSubmit={sendRequest} noValidate>
+            <form className="svc-form" onSubmit={submit} noValidate>
               <label>
                 <span>Your name *</span>
                 <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
@@ -250,6 +259,17 @@ function ServicePage() {
                 />
               </label>
 
+              <input
+                type="text"
+                name="_gotcha"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="svc-honey"
+              />
+
               {error ? (
                 <p className="svc-error svc-full" role="alert">
                   {error}
@@ -257,34 +277,22 @@ function ServicePage() {
               ) : null}
               {status === "sent" ? (
                 <p className="svc-sent svc-full" role="status">
-                  Thank you! Your request has been sent. We’ll be in touch soon.
-                </p>
-              ) : null}
-              {status === "failed" ? (
-                <p className="svc-error svc-full" role="alert">
-                  Sorry, that didn’t send. Please try again or use the WhatsApp button instead.
+                  Thank you, your request has been sent. We’ll be in touch soon. Need us sooner? Message us on{" "}
+                  <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                  .
                 </p>
               ) : null}
 
               <div className="svc-form-actions svc-full">
-                <button type="submit" className="svc-send svc-send-main" disabled={status === "sending"}>
+                <button type="submit" className="svc-send" disabled={status === "sending"}>
                   {status === "sending" ? "Sending…" : "Send request"}
                 </button>
-                <button type="button" className="svc-send" onClick={sendWhatsApp}>
-                  Send on WhatsApp instead
+                <button type="button" className="svc-send svc-send-alt" onClick={sendWhatsApp}>
+                  Or send on WhatsApp
                 </button>
               </div>
-
-              <input
-                type="text"
-                name="_gotcha"
-                value={trap}
-                onChange={(e) => setTrap(e.target.value)}
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
-              />
             </form>
           </div>
         </section>
