@@ -1923,3 +1923,7 @@ html{ scroll-behavior:smooth; }
   .svc-form{ grid-template-columns:1fr; }
   .svc-send{ width:100%; }
 }
+
+.svc-honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+.svc-send:disabled{ opacity:.6; cursor:wait; transform:none; box-shadow:none; }
+.svc-sent{ padding:14px 16px; border-radius:12px; background:color-mix(in oklab, #1fae54 16%, #fff); border:2px solid #1fae54; }
