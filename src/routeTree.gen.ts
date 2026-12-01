@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiVerifyRecaptchaRouteImport } from './routes/api.verify-recaptcha'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiVerifyRecaptchaRoute = ApiVerifyRecaptchaRouteImport.update({
+  id: '/api/verify-recaptcha',
+  path: '/api/verify-recaptcha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/gallery': typeof GalleryRoute
   '/portfolio': typeof PortfolioRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/verify-recaptcha': typeof ApiVerifyRecaptchaRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/gallery': typeof GalleryRoute
   '/portfolio': typeof PortfolioRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/verify-recaptcha': typeof ApiVerifyRecaptchaRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/portfolio': typeof PortfolioRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/verify-recaptcha': typeof ApiVerifyRecaptchaRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/gallery' | '/portfolio' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/gallery'
+    | '/portfolio'
+    | '/sitemap.xml'
+    | '/api/verify-recaptcha'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/gallery' | '/portfolio' | '/sitemap.xml'
-  id: '__root__' | '/' | '/gallery' | '/portfolio' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/gallery'
+    | '/portfolio'
+    | '/sitemap.xml'
+    | '/api/verify-recaptcha'
+    | '/services/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/gallery'
+    | '/portfolio'
+    | '/sitemap.xml'
+    | '/api/verify-recaptcha'
+    | '/services/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   PortfolioRoute: typeof PortfolioRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiVerifyRecaptchaRoute: typeof ApiVerifyRecaptchaRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/verify-recaptcha': {
+      id: '/api/verify-recaptcha'
+      path: '/api/verify-recaptcha'
+      fullPath: '/api/verify-recaptcha'
+      preLoaderRoute: typeof ApiVerifyRecaptchaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   PortfolioRoute: PortfolioRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiVerifyRecaptchaRoute: ApiVerifyRecaptchaRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
