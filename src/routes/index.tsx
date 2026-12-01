@@ -320,7 +320,7 @@ function StudioIntro({ onQuote }: { onQuote: () => void }) {
         </p>
         <div className="studio-intro-actions">
           <button className="intro-button intro-button-gold" onClick={onQuote}>Get a quotation</button>
-          <a className="intro-button intro-button-navy" href="#design">See the price list</a>
+          <Link className="intro-button intro-button-navy" to="/design">See the price list</Link>
         </div>
         <div className="intro-rate-strip" aria-label="Service overview">
           <div><b>7</b><span>Design &amp; print<br />rates</span></div>
@@ -739,7 +739,7 @@ function Index() {
             <span></span>
           </button>
           <nav className={navOpen ? "links open" : "links"} onClick={closeNav}>
-            <a href="#design">Design</a>
+            <Link to="/design">Design</Link>
             <a href="#photography">Photography</a>
             <Link to="/gallery">Gallery</Link>
             <Link to="/portfolio">Portfolio</Link>
@@ -833,61 +833,71 @@ function Index() {
 
         <HeroCarousel />
 
-        <section id="design">
+        <section id="film">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <span className="kicker">01 — Design &amp; Print</span>
-                <h2 className="section-title display">On the page.</h2>
+                <span className="kicker">01 — Film &amp; Weddings</span>
+                <h2 className="section-title display">In motion.</h2>
               </div>
               <p className="section-note">
-                Banners, artwork and fixes — priced flat, with print-size tiers for anything larger
-                than a flyer.
+                Music videos, invitation motion graphics, and full wedding-day coverage.
               </p>
             </div>
 
-            <div className="price-list reveal">
-              {[
-                ["Banner Design", "R300"],
-                ["Album Artwork", "R450"],
-                ["Flyer / Poster Design", "R250"],
-                ["Welcome Board / Business Card", "R150"],
-              ].map(([label, value]) => (
-                <div className="price-row" key={label}>
-                  <span className="ribbon"></span>
-                  <span className="price-label">{label}</span>
-                  <span className="price-value">{value}</span>
+            <div className="split reveal">
+              <div className="split-col">
+                <h3>Video</h3>
+                <div className="price-list">
+                  <div className="price-row">
+                    <span className="ribbon"></span>
+                    <span className="price-label">Music Video</span>
+                    <span className="price-value">
+                      R6 000<sup>+</sup>
+                    </span>
+                  </div>
+                  <div className="price-row">
+                    <span className="ribbon"></span>
+                    <span className="price-label">Wedding Invitation Motion</span>
+                    <span className="price-value">R500</span>
+                  </div>
                 </div>
-              ))}
+              </div>
+              <div className="split-col">
+                <h3>Weddings</h3>
+                <div className="price-list">
+                  <div className="price-row">
+                    <span className="ribbon"></span>
+                    <span className="price-label">
+                      Wedding Photography Only<small>Booked hourly</small>
+                    </span>
+                    <span className="price-value">
+                      R3 500<sup>/hr</sup>
+                    </span>
+                  </div>
+                  <div className="price-row">
+                    <span className="ribbon"></span>
+                    <span className="price-label">
+                      Wedding Videography Only<small>Booked hourly</small>
+                    </span>
+                    <span className="price-value">
+                      R5 000<sup>/hr</sup>
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="ruler-block reveal">
-              <div className="ruler-head">
-                <h3 className="display">Large-format designs &amp; fixes</h3>
-                <p>Priced by print size, from a poster to a full banner run.</p>
-              </div>
-              <div className="ruler">
-                <div className="ruler-fill"></div>
-                <div className="ruler-ticks">
-                  {["0mm", "500mm", "1000mm", "3000mm"].map((t) => (
-                    <span className="tick" key={t}>
-                      <span className="tick-mm">{t}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="tier-cards">
-                {[
-                  ["R250", "100 – 500mm"],
-                  ["R450", "500 – 1000mm"],
-                  ["R600", "1000 – 3000mm"],
-                ].map(([r, mm]) => (
-                  <div className="tier-card" key={mm}>
-                    <div className="r mono">{r}</div>
-                    <div className="mm">{mm}</div>
-                  </div>
-                ))}
-              </div>
+            <div className="featured-row reveal">
+              <span className="featured-tag">Most booked</span>
+              <span className="ribbon"></span>
+              <span className="price-label">
+                Wedding Photoshoot &amp; Photography
+                <small style={{ color: "var(--muted-light)" }}>
+                  Photography and videography together, 6 hours on the day
+                </small>
+              </span>
+              <span className="price-value">R9 000</span>
             </div>
           </div>
         </section>
@@ -969,75 +979,6 @@ function Index() {
           </div>
         </section>
 
-        <section id="film">
-          <div className="wrap">
-            <div className="section-head reveal">
-              <div>
-                <span className="kicker">03 — Film &amp; Weddings</span>
-                <h2 className="section-title display">In motion.</h2>
-              </div>
-              <p className="section-note">
-                Music videos, invitation motion graphics, and full wedding-day coverage.
-              </p>
-            </div>
-
-            <div className="split reveal">
-              <div className="split-col">
-                <h3>Video</h3>
-                <div className="price-list">
-                  <div className="price-row">
-                    <span className="ribbon"></span>
-                    <span className="price-label">Music Video</span>
-                    <span className="price-value">
-                      R6 000<sup>+</sup>
-                    </span>
-                  </div>
-                  <div className="price-row">
-                    <span className="ribbon"></span>
-                    <span className="price-label">Wedding Invitation Motion</span>
-                    <span className="price-value">R500</span>
-                  </div>
-                </div>
-              </div>
-              <div className="split-col">
-                <h3>Weddings</h3>
-                <div className="price-list">
-                  <div className="price-row">
-                    <span className="ribbon"></span>
-                    <span className="price-label">
-                      Wedding Photography Only<small>Booked hourly</small>
-                    </span>
-                    <span className="price-value">
-                      R3 500<sup>/hr</sup>
-                    </span>
-                  </div>
-                  <div className="price-row">
-                    <span className="ribbon"></span>
-                    <span className="price-label">
-                      Wedding Videography Only<small>Booked hourly</small>
-                    </span>
-                    <span className="price-value">
-                      R5 000<sup>/hr</sup>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="featured-row reveal">
-              <span className="featured-tag">Most booked</span>
-              <span className="ribbon"></span>
-              <span className="price-label">
-                Wedding Photoshoot &amp; Photography
-                <small style={{ color: "var(--muted-light)" }}>
-                  Photography and videography together, 6 hours on the day
-                </small>
-              </span>
-              <span className="price-value">R9 000</span>
-            </div>
-          </div>
-        </section>
-
         <section className="faq" id="faq">
           <div className="wrap">
             <div className="section-head reveal">
@@ -1082,7 +1023,7 @@ function Index() {
           <div className="wrap">
             <div className="section-head reveal" style={{ marginBottom: "36px" }}>
               <div>
-                <span className="kicker">04 — Booking</span>
+                <span className="kicker">03 — Booking</span>
                 <h2 className="section-title display" style={{ color: "var(--paper)" }}>
                   Lock it in.
                 </h2>
