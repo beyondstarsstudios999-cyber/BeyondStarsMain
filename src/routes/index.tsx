@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ServicesMarquee } from "../components/ServicesMarquee";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -716,6 +717,8 @@ function Index() {
 
       <main id="top">
         <HeroVideo />
+
+        <ServicesMarquee />
 
         <StudioIntro onQuote={() => openQuote()} />
 
