@@ -362,6 +362,49 @@ const QUOTE_SERVICES: Array<[string, number, string?]> = [
   ["White Wedding Package 2 — 3 cameras, drone, 2 lights", 22000],
 ];
 
+const FAQS: Array<{ q: string; a: string }> = [
+  {
+    q: "What services do you offer?",
+    a: "We offer graphic design and print, photography, videography, weddings (photo, film or both), motion graphics and website design. Tap any service in the scrolling strip near the top of the page to see its pricing and request it.",
+  },
+  {
+    q: "How do I get a quotation?",
+    a: "Press “Get a quotation”, pick the services you need and send it to us. You can also open any service page and fill in its request form, or message us on WhatsApp and we’ll quote you from there.",
+  },
+  {
+    q: "Do I have to pay a deposit?",
+    a: "Yes. A deposit is mandatory to begin any booking, and it secures your date or design slot. Our wedding special, for example, is secured with a R1 500 booking deposit.",
+  },
+  {
+    q: "When do I receive my final files?",
+    a: "High-quality vectors, images, designs and videos are delivered once full payment has been received.",
+  },
+  {
+    q: "How does payment work for the wedding special?",
+    a: "It is paid in three steps: the R1 500 booking deposit that secures your date, R3 000 on the event day before the shoot, and R2 000 when your project is ready.",
+  },
+  {
+    q: "Are travel and accommodation included?",
+    a: "Not on our wedding special. Transport, hospitality and accommodation are excluded if they are required for your venue.",
+  },
+  {
+    q: "How long is the wedding coverage, and do you fly a drone?",
+    a: "The wedding special covers a maximum of 6 hours. Drone shots are included, as long as the weather, venue permission and flying conditions allow it.",
+  },
+  {
+    q: "How do I pay?",
+    a: "By bank transfer. Our banking details are in the booking section just below, and we can also send them to you on WhatsApp or email.",
+  },
+  {
+    q: "Are your prices in rand, and do they change?",
+    a: "All prices are in South African rand (ZAR) and are valid for the 2026 season. Custom projects are quoted once we know what you need.",
+  },
+  {
+    q: "What is the fastest way to reach you?",
+    a: `WhatsApp or call us on ${PHONE}, or email ${EMAIL}. WhatsApp usually gets the quickest reply.`,
+  },
+];
+
 const formatR = (n: number) => `R${n.toLocaleString("en-ZA").replace(/,/g, " ")}`;
 
 const WEDDING_PACKAGE_1 = "White Wedding Package 1 — 2 cameras, 6 hrs, 1 light";
@@ -993,6 +1036,46 @@ function Index() {
               <span className="price-value">R9 000</span>
             </div>
           </div>
+        </section>
+
+        <section className="faq" id="faq">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <div>
+                <span className="kicker">Questions</span>
+                <h2 className="section-title display">Good to know.</h2>
+              </div>
+              <p className="section-note">Quick answers before you book.</p>
+            </div>
+
+            <div className="faq-list reveal">
+              {FAQS.map(({ q, a }) => (
+                <details className="faq-item" key={q}>
+                  <summary>
+                    <span>{q}</span>
+                    <span className="faq-icon" aria-hidden="true" />
+                  </summary>
+                  <div className="faq-answer">
+                    <p>{a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: FAQS.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
         </section>
 
         <section className="booking" id="booking">
