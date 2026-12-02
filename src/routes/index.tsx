@@ -265,17 +265,15 @@ function HeroVideo() {
         <source src="/assets/hero-rider.mp4" type="video/mp4" />
       </video>
       <div className="video-hero-shade" aria-hidden="true" />
-      <div className="video-hero-copy">
-        <p className="video-hero-pill">
-          <b>BeyondStars</b> Studios
-        </p>
-        <h1 className="video-hero-title">
-          <span className="vh-line">Design, shot &amp; framed</span>
-          <span className="vh-line">
-            <em className="vh-script">Beyond</em> the usual.
-          </span>
-        </h1>
-      </div>
+      <h1 className="video-hero-copy">
+        <img
+          src="/assets/hero-headline.svg"
+          alt="Design, shot &amp; framed beyond the usual."
+          width={3420}
+          height={696}
+          decoding="async"
+        />
+      </h1>
     </section>
   );
 }
@@ -362,7 +360,10 @@ const QUOTE_SERVICES: Array<[string, number, string?]> = [
   ["White Wedding Package 2 — 3 cameras, drone, 2 lights", 22000],
 ];
 
-const FAQS: Array<{ q: string; a: string }> = [
+type Faq = { q: string; a: string };
+
+// The first four are always visible; the rest open under "View more questions".
+const FAQS_MAIN: Faq[] = [
   {
     q: "What services do you offer?",
     a: "We offer graphic design and print, photography, videography, weddings (photo, film or both), motion graphics and website design. Tap any service in the scrolling strip near the top of the page to see its pricing and request it.",
@@ -375,6 +376,13 @@ const FAQS: Array<{ q: string; a: string }> = [
     q: "Do I have to pay a deposit?",
     a: "Yes. A deposit is mandatory to begin any booking, and it secures your date or design slot. Our wedding special, for example, is secured with a R1 500 booking deposit.",
   },
+  {
+    q: "How do I pay?",
+    a: "By bank transfer. Our banking details are in the booking section just below, and we can also send them to you on WhatsApp or email.",
+  },
+];
+
+const FAQS_MORE: Faq[] = [
   {
     q: "When do I receive my final files?",
     a: "High-quality vectors, images, designs and videos are delivered once full payment has been received.",
@@ -392,10 +400,6 @@ const FAQS: Array<{ q: string; a: string }> = [
     a: "The wedding special covers a maximum of 6 hours. Drone shots are included, as long as the weather, venue permission and flying conditions allow it.",
   },
   {
-    q: "How do I pay?",
-    a: "By bank transfer. Our banking details are in the booking section just below, and we can also send them to you on WhatsApp or email.",
-  },
-  {
     q: "Are your prices in rand, and do they change?",
     a: "All prices are in South African rand (ZAR) and are valid for the 2026 season. Custom projects are quoted once we know what you need.",
   },
@@ -404,6 +408,54 @@ const FAQS: Array<{ q: string; a: string }> = [
     a: `WhatsApp or call us on ${PHONE}, or email ${EMAIL}. WhatsApp usually gets the quickest reply.`,
   },
 ];
+
+const FAQS: Faq[] = [...FAQS_MAIN, ...FAQS_MORE];
+
+function FaqItem({ q, a }: Faq) {
+  return (
+    <details className="faq-item">
+      <summary>
+        <span>{q}</span>
+        <span className="faq-icon" aria-hidden="true" />
+      </summary>
+      <div className="faq-answer">
+        <p>{a}</p>
+      </div>
+    </details>
+  );
+}
+
+function FaqList() {
+  const [showMore, setShowMore] = useState(false);
+  return (
+    <div className="faq-list reveal">
+      {FAQS_MAIN.map((f) => (
+        <FaqItem key={f.q} {...f} />
+      ))}
+
+      {showMore && (
+        <div id="faq-more-list" className="faq-more-list">
+          {FAQS_MORE.map((f) => (
+            <FaqItem key={f.q} {...f} />
+          ))}
+        </div>
+      )}
+
+      <div className="faq-item faq-more">
+        <button
+          type="button"
+          className="faq-more-btn"
+          aria-expanded={showMore}
+          aria-controls="faq-more-list"
+          onClick={() => setShowMore((v) => !v)}
+        >
+          <span>{showMore ? "Show fewer questions" : "View more questions"}</span>
+          <span className={showMore ? "faq-icon faq-icon-open" : "faq-icon"} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 const formatR = (n: number) => `R${n.toLocaleString("en-ZA").replace(/,/g, " ")}`;
 
@@ -994,25 +1046,13 @@ function Index() {
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <span className="kicker">Questions</span>
-                <h2 className="section-title display">Good to know.</h2>
+                <span className="kicker">FAQ</span>
+                <h2 className="section-title display">Frequently Asked Questions</h2>
               </div>
-              <p className="section-note">Quick answers before you book.</p>
+              <p className="section-note">Find the answers to all your questions below.</p>
             </div>
 
-            <div className="faq-list reveal">
-              {FAQS.map(({ q, a }) => (
-                <details className="faq-item" key={q}>
-                  <summary>
-                    <span>{q}</span>
-                    <span className="faq-icon" aria-hidden="true" />
-                  </summary>
-                  <div className="faq-answer">
-                    <p>{a}</p>
-                  </div>
-                </details>
-              ))}
-            </div>
+            <FaqList />
           </div>
           <script
             type="application/ld+json"
