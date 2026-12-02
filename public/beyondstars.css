@@ -136,44 +136,16 @@
   }
   .video-hero-copy{
     position:absolute; left:0; right:0;
-    bottom:clamp(6px,2vw,40px);
-    display:flex; flex-direction:column; align-items:center;
-    text-align:center;
-    padding:0 12px;
-    color:#fff;
-    font-family:'Open Sans','Inter',system-ui,sans-serif;
-    text-shadow:0 2px 12px rgba(5,10,20,0.7);
+    bottom:clamp(8px,2vw,40px);
+    margin:0; padding:0 12px;
+    display:flex; justify-content:center;
+    line-height:0;
   }
-  .video-hero-pill{
-    margin:0 0 clamp(3px,1vw,18px);
-    padding:clamp(2px,0.8vw,14px) clamp(14px,4.1vw,76px);
-    border-radius:999px;
-    background:#F6BF45;
-    color:#111;
-    font:400 clamp(10px,2.8vw,52px)/1.1 'Open Sans',system-ui,sans-serif;
-    text-shadow:none;
-  }
-  .video-hero-pill b{ font-weight:800; }
-  .video-hero-title{
-    margin:0;
-    font-family:'Inter','Helvetica Neue',Arial,sans-serif;
-    font-weight:800;
-    font-size:clamp(14px,4.1vw,76px);
-    line-height:1;
-    text-transform:uppercase;
-    letter-spacing:-0.055em;
-  }
-  .vh-line{ display:block; white-space:nowrap; }
-  .vh-script{
-    font-family:'Caveat','Dancing Script',cursive;
-    font-style:normal;
-    font-weight:500;
-    text-transform:none;
-    color:#F6BF45;
-    font-size:1.4em;
-    line-height:.8;
-    letter-spacing:0;
-    margin-right:.1em;
+  .video-hero-copy img{
+    display:block;
+    width:clamp(250px,46vw,1020px);
+    height:auto;
+    filter:drop-shadow(0 2px 10px rgba(5,10,20,0.45));
   }
 
   /* ---------- MEDIA PORTAL HERO ---------- */
@@ -1966,3 +1938,18 @@ html{ scroll-behavior:smooth; }
 }
 
 .design-page-section{ padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,104px); }
+
+.faq-more-list{ border-top:0; }
+.faq-more{ border-bottom:2px solid var(--ink); }
+.faq-more-btn{
+  width:100%; cursor:pointer; background:none; border:0; text-align:left;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  padding:clamp(16px,2.4vw,24px) 4px;
+  font:800 clamp(16px,2vw,21px)/1.3 'Inter',system-ui,sans-serif;
+  color:var(--gold-deep);
+}
+.faq-more-btn:hover{ color:var(--ink); }
+.faq-more-btn:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+.faq-more-btn .faq-icon-open{ background:var(--gold); }
+.faq-more-btn .faq-icon-open::before,.faq-more-btn .faq-icon-open::after{ background:var(--ink); }
+.faq-more-btn .faq-icon-open::after{ transform:translate(-50%,-50%) rotate(0deg); }
