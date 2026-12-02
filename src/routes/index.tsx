@@ -269,8 +269,8 @@ function HeroVideo() {
         <img
           src="/assets/hero-headline.svg"
           alt="Design, shot &amp; framed beyond the usual."
-          width={3420}
-          height={696}
+          width={5112}
+          height={1008}
           decoding="async"
         />
       </h1>
@@ -715,7 +715,7 @@ function WeddingSpecialPromotion() {
                   <li><b>Cinematic wedding film</b><span>20-minute edit</span></li>
                   <li><b>Drone shots</b><span>Weather, venue permission and safe flying conditions permitting</span></li>
                   <li><b>Wedding photographs</b><span>150 high-resolution, professionally colour-graded photos</span></li>
-                  <li><b>Custom-designed A1 cover</b><span>One A1 print-ready cover</span></li>
+                  <li><b>Custom-designed A1 cover</b><span>You receive one A1-size picture on a USB, ready for printing. Printing itself is not included — we do not print for you.</span></li>
                   <li><b>Social highlight reel</b><span>1-minute edited reel</span></li>
                 </ul>
               </section>
