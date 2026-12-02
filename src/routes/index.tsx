@@ -473,6 +473,9 @@ function QuoteModal({ onClose, preselect }: { onClose: () => void; preselect?: s
   );
 }
 
+const WEDDING_SPECIAL_DISMISSED_KEY = "beyondstars-wedding-special-dismissed";
+let weddingSpecialShownThisLoad = false;
+
 function WeddingSpecialPromotion() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -516,22 +519,30 @@ function WeddingSpecialPromotion() {
   };
 
   useEffect(() => {
+    // Show the offer on every fresh page load, unless the visitor already closed it this session
+    // or it has already appeared during this page view.
     try {
-      if (window.sessionStorage.getItem("beyondstars-wedding-special-shown") === "yes") return;
+      if (window.sessionStorage.getItem(WEDDING_SPECIAL_DISMISSED_KEY) === "yes") return;
     } catch {
       // The offer remains available if browser storage is disabled.
     }
+    if (weddingSpecialShownThisLoad) return;
     const timer = window.setTimeout(() => {
+      weddingSpecialShownThisLoad = true;
       setVisible(true);
       playPopupSound();
-      try {
-        window.sessionStorage.setItem("beyondstars-wedding-special-shown", "yes");
-      } catch {
-        // Storage is optional; the teaser still works for this visit.
-      }
     }, 1800);
     return () => window.clearTimeout(timer);
   }, []);
+
+  const dismissTeaser = () => {
+    setDismissed(true);
+    try {
+      window.sessionStorage.setItem(WEDDING_SPECIAL_DISMISSED_KEY, "yes");
+    } catch {
+      // Storage is optional.
+    }
+  };
 
   useEffect(() => {
     if (!detailsOpen) return;
@@ -578,7 +589,7 @@ function WeddingSpecialPromotion() {
             variant="ghost"
             className="wedding-special-dismiss"
             aria-label="Dismiss wedding special"
-            onClick={() => setDismissed(true)}
+            onClick={dismissTeaser}
           >
             <X aria-hidden="true" />
           </Button>
