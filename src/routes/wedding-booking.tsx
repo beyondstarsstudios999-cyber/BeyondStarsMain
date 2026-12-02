@@ -4,16 +4,27 @@ import WeddingSpecialBooking from "../components/WeddingSpecialBooking";
 export const Route = createFileRoute("/wedding-booking")({
   head: () => ({
     meta: [
-      { title: "Wedding Special Booking | BeyondStars Studios" },
-      { name: "description", content: "Book the BeyondStars Studios wedding photography and cinematic videography special." },
+      { title: "Wedding Booking | BeyondStars Studios" },
+      {
+        name: "description",
+        content: "Send a wedding booking enquiry to BeyondStars Studios for the R6,500 photography and cinematic film special.",
+      },
+      { property: "og:title", content: "Wedding Booking | BeyondStars Studios" },
+      {
+        property: "og:description",
+        content: "Share your wedding details and request availability for the BeyondStars Studios wedding special.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "stylesheet", href: "/beyondstars.css" }],
   }),
   component: WeddingBookingPage,
 });
 
 function WeddingBookingPage() {
   return (
-    <main style={{ padding: "32px 16px", background: "#faf9f6", minHeight: "100vh" }}>
+    <main className="wedding-booking-page">
       <WeddingSpecialBooking />
     </main>
   );
