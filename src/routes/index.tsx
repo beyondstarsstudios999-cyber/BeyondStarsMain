@@ -630,7 +630,6 @@ function WeddingSpecialPromotion() {
     };
   }, [detailsOpen]);
 
-  const whatsappHref = `https://wa.me/27672338490?text=${encodeURIComponent("Hi BeyondStars Studios, I would like to book the R6,500 Gauteng wedding special.")}`;
 
   return (
     <>
@@ -737,9 +736,9 @@ function WeddingSpecialPromotion() {
             </div>
             <div className="wedding-special-footer">
               <p><span>Offer ends</span><strong>6 January 2027</strong></p>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="wedding-special-cta">
-                Reserve your date <span aria-hidden="true">↗</span>
-              </a>
+              <Link to="/wedding-booking" className="wedding-special-cta">
+                Reserve your date <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
