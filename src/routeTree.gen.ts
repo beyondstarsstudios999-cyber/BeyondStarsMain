@@ -14,9 +14,9 @@ import { Route as DesignRouteImport } from './routes/design'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WeddingBookingRouteImport } from './routes/wedding-booking'
 import { Route as ApiVerifyRecaptchaRouteImport } from './routes/api.verify-recaptcha'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
-import { Route as WeddingBookingRouteImport } from './routes/wedding-booking'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +43,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeddingBookingRoute = WeddingBookingRouteImport.update({
+  id: '/wedding-booking',
+  path: '/wedding-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiVerifyRecaptchaRoute = ApiVerifyRecaptchaRouteImport.update({
   id: '/api/verify-recaptcha',
   path: '/api/verify-recaptcha',
@@ -53,11 +58,6 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WeddingBookingRoute = WeddingBookingRouteImport.update({
-  id: '/wedding-booking',
-  path: '/wedding-booking',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -65,9 +65,9 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/portfolio': typeof PortfolioRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wedding-booking': typeof WeddingBookingRoute
   '/api/verify-recaptcha': typeof ApiVerifyRecaptchaRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/wedding-booking': typeof WeddingBookingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -75,9 +75,9 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/portfolio': typeof PortfolioRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wedding-booking': typeof WeddingBookingRoute
   '/api/verify-recaptcha': typeof ApiVerifyRecaptchaRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/wedding-booking': typeof WeddingBookingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,9 +86,9 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/portfolio': typeof PortfolioRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wedding-booking': typeof WeddingBookingRoute
   '/api/verify-recaptcha': typeof ApiVerifyRecaptchaRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/wedding-booking': typeof WeddingBookingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,9 +98,9 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/portfolio'
     | '/sitemap.xml'
+    | '/wedding-booking'
     | '/api/verify-recaptcha'
     | '/services/$slug'
-    | '/wedding-booking'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -108,9 +108,9 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/portfolio'
     | '/sitemap.xml'
+    | '/wedding-booking'
     | '/api/verify-recaptcha'
     | '/services/$slug'
-    | '/wedding-booking'
   id:
     | '__root__'
     | '/'
@@ -118,9 +118,9 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/portfolio'
     | '/sitemap.xml'
+    | '/wedding-booking'
     | '/api/verify-recaptcha'
     | '/services/$slug'
-    | '/wedding-booking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -129,9 +129,9 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   PortfolioRoute: typeof PortfolioRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WeddingBookingRoute: typeof WeddingBookingRoute
   ApiVerifyRecaptchaRoute: typeof ApiVerifyRecaptchaRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
-  WeddingBookingRoute: typeof WeddingBookingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -171,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wedding-booking': {
+      id: '/wedding-booking'
+      path: '/wedding-booking'
+      fullPath: '/wedding-booking'
+      preLoaderRoute: typeof WeddingBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/verify-recaptcha': {
       id: '/api/verify-recaptcha'
       path: '/api/verify-recaptcha'
@@ -185,13 +192,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wedding-booking': {
-      id: '/wedding-booking'
-      path: '/wedding-booking'
-      fullPath: '/wedding-booking'
-      preLoaderRoute: typeof WeddingBookingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -201,9 +201,9 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   PortfolioRoute: PortfolioRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WeddingBookingRoute: WeddingBookingRoute,
   ApiVerifyRecaptchaRoute: ApiVerifyRecaptchaRoute,
   ServicesSlugRoute: ServicesSlugRoute,
-  WeddingBookingRoute: WeddingBookingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
