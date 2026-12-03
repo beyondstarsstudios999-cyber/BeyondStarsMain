@@ -97,6 +97,7 @@ function ContactPage() {
             <Link to="/">Home</Link>
             <Link to="/gallery">Gallery</Link>
             <Link to="/portfolio">Portfolio</Link>
+            <Link to="/about">About</Link>
           </nav>
         </div>
       </header>

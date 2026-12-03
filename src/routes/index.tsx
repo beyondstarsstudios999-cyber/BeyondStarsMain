@@ -808,16 +808,9 @@ function Index() {
             <Link to="/portfolio">Portfolio</Link>
             <a href="#booking">Booking</a>
             <Link to="/contact">Contact</Link>
-            <a
-              href="#quote"
-              className="nav-cta"
-              onClick={(e) => {
-                e.preventDefault();
-                setQuoteOpen(true);
-              }}
-            >
-              Get a quote
-            </a>
+            <Link to="/about" className="nav-cta">
+              About Us
+            </Link>
           </nav>
         </div>
       </header>
