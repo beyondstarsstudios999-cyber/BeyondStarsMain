@@ -47,6 +47,7 @@ function DesignPage() {
             <Link to="/">Home</Link>
             <Link to="/gallery">Gallery</Link>
             <Link to="/portfolio">Portfolio</Link>
+            <Link to="/contact">Contact</Link>
           </nav>
         </div>
       </header>

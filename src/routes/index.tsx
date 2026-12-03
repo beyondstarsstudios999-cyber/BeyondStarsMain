@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SocialLinks } from "../components/SocialLinks";
 import { ServicesMarquee } from "../components/ServicesMarquee";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
 import { useEffect, useRef, useState } from "react";
@@ -806,6 +807,7 @@ function Index() {
             <Link to="/gallery">Gallery</Link>
             <Link to="/portfolio">Portfolio</Link>
             <a href="#booking">Booking</a>
+            <Link to="/contact">Contact</Link>
             <a
               href="#quote"
               className="nav-cta"
@@ -1145,6 +1147,7 @@ function Index() {
               {EMAIL}
             </a>
           </span>
+          <SocialLinks />
           <span>© 2026 BeyondStars Studios. Prices in ZAR, valid for the 2026 season.</span>
         </div>
       </footer>
