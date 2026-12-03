@@ -1,31 +1,39 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import WeddingSpecialBooking from "../components/WeddingSpecialBooking";
+
+const LOGO_URL = "/assets/beyondstars-logo-gold-2026-oct09.svg";
 
 export const Route = createFileRoute("/wedding-booking")({
   head: () => ({
     meta: [
-      { title: "Wedding Booking | BeyondStars Studios" },
-      {
-        name: "description",
-        content: "Send a wedding booking enquiry to BeyondStars Studios for the R6,500 photography and cinematic film special.",
-      },
-      { property: "og:title", content: "Wedding Booking | BeyondStars Studios" },
-      {
-        property: "og:description",
-        content: "Share your wedding details and request availability for the BeyondStars Studios wedding special.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { title: "Book a Service | BeyondStars Studios" },
+      { name: "description", content: "Book any BeyondStars Studios service and request an invoice or payment instructions." },
     ],
-    links: [{ rel: "stylesheet", href: "/beyondstars.css" }],
+    links: [
+      { rel: "stylesheet", href: "/beyondstars.css" },
+    ],
   }),
-  component: WeddingBookingPage,
+  component: BookingPage,
 });
 
-function WeddingBookingPage() {
+function BookingPage() {
   return (
-    <main className="wedding-booking-page">
-      <WeddingSpecialBooking />
-    </main>
+    <>
+      <header className="site">
+        <div className="nav">
+          <Link to="/" className="brand">
+            <img src={LOGO_URL} alt="BeyondStars Studios" className="brand-logo" />
+          </Link>
+          <nav className="gallery-back" aria-label="Site navigation">
+            <Link to="/">Home</Link>
+            <Link to="/gallery">Gallery</Link>
+            <Link to="/portfolio">Portfolio</Link>
+          </nav>
+        </div>
+      </header>
+      <main className="svc-page" style={{ background: "#faf9f6", padding: "28px 16px 60px", minHeight: "70vh" }}>
+        <WeddingSpecialBooking />
+      </main>
+    </>
   );
 }
