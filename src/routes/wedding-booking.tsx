@@ -218,7 +218,9 @@ function WeddingBookingPage() {
     a.remove();
   };
 
-  // ---------- send by email (Formspree, PDF attached when the plan allows) ----------
+  // ---------- send by email ----------
+  // Preferred route: our own server sends the PDF from the BeyondStars address (Resend), to us and to the couple.
+  // Fallback while that is not set up: Formspree (details only).
   const submitEmail = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -231,12 +233,54 @@ function WeddingBookingPage() {
     }
     setBusy("email");
     try {
+      const d = data();
+      const token = widgetId.current !== null ? (getRecaptcha()?.getResponse(widgetId.current) ?? "") : "";
+
+      let res: Response | null = null;
+      try {
+        res = await fetch("/api/booking", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            reference: d.reference,
+            partner1: d.partner1,
+            partner2: d.partner2,
+            phone: d.phone,
+            email: d.email,
+            weddingDate: d.weddingDate,
+            venue: d.venue,
+            venueAddress: d.venueAddress,
+            requests: d.requests,
+            token,
+          }),
+        });
+      } catch {
+        res = null;
+      }
+
+      if (res?.ok) {
+        makePdf(d);
+        setDone("email");
+        resetCaptcha();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (res && res.status === 403) {
+        setError("The “I’m not a robot” check didn’t pass. Please tick it again and retry.");
+        resetCaptcha();
+        return;
+      }
+      if (res && res.status !== 503) {
+        setError("Sorry, that didn’t send. Please check your details and try again, or use the WhatsApp option below.");
+        return;
+      }
+
+      // Fallback: Formspree
       if (!(await verifyCaptcha())) {
         setError("The “I’m not a robot” check didn’t pass. Please tick it again and retry.");
         resetCaptcha();
         return;
       }
-      const d = data();
       const file = makePdf(d);
       const fields: Record<string, string> = {
         _subject: `Wedding booking enquiry — ${d.partner1} & ${d.partner2} (${d.reference})`,
@@ -252,25 +296,23 @@ function WeddingBookingPage() {
         package: "Wedding Special — R6 500",
         booking_summary: summaryText(d),
       };
-
       let ok = false;
       try {
         const fd = new FormData();
         Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
         fd.append("booking_pdf", new File([file.blob], file.name, { type: "application/pdf" }));
-        const res = await fetch(FORMSPREE_URL, { method: "POST", headers: { Accept: "application/json" }, body: fd });
-        ok = res.ok;
+        const r = await fetch(FORMSPREE_URL, { method: "POST", headers: { Accept: "application/json" }, body: fd });
+        ok = r.ok;
       } catch {
         ok = false;
       }
       if (!ok) {
-        // Some Formspree plans do not accept file uploads: send the details without the attachment.
-        const res = await fetch(FORMSPREE_URL, {
+        const r = await fetch(FORMSPREE_URL, {
           method: "POST",
           headers: { Accept: "application/json", "Content-Type": "application/json" },
           body: JSON.stringify(fields),
         });
-        ok = res.ok;
+        ok = r.ok;
       }
       if (!ok) throw new Error("send failed");
       setDone("email");
@@ -363,8 +405,8 @@ function WeddingBookingPage() {
               <div className="bk-done" role="status">
                 <h2>Thank you, your booking enquiry has been sent.</h2>
                 <p>
-                  We’ll confirm availability and your next steps soon. Your date is secured only after we confirm the
-                  R1 500 booking deposit.
+                  We’ll confirm availability and your next steps soon, and a confirmation email with your PDF is on its way
+                  to you. Your date is secured only after we confirm the R1 500 booking deposit.
                 </p>
                 {pdf && (
                   <button type="button" className="bk-btn bk-btn-alt" onClick={() => download(pdf.url, pdf.name)}>
