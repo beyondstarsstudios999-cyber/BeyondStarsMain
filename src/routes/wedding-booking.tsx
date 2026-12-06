@@ -12,7 +12,7 @@ import {
 const LOGO_URL = "/assets/beyondstars-logo-gold-2026-oct09.svg";
 const WA_NUMBER = "27672338490";
 const FORMSPREE_URL = "https://formspree.io/f/myewrell";
-const SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
+const SITE_KEY = import.meta.env["VITE_RECAPTCHA_SITE_KEY"] as string | undefined;
 
 export const Route = createFileRoute("/wedding-booking")({
   head: () => ({
@@ -82,6 +82,7 @@ function WeddingBookingPage() {
   const [done, setDone] = useState<"" | "email" | "whatsapp">("");
   const [pdf, setPdf] = useState<{ blob: Blob; url: string; name: string } | null>(null);
   const [canShare, setCanShare] = useState(false);
+  const [shareMessage, setShareMessage] = useState("");
   const [captchaOk, setCaptchaOk] = useState(!SITE_KEY);
 
   const captchaBox = useRef<HTMLDivElement>(null);
@@ -372,6 +373,34 @@ function WeddingBookingPage() {
     }
   };
 
+  const shareBookingForm = async () => {
+    const bookingUrl = `${window.location.origin}${window.location.pathname}`;
+    setShareMessage("");
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "BeyondStars Wedding Special Booking",
+          text: "Complete the BeyondStars wedding special booking form.",
+          url: bookingUrl,
+        });
+        setShareMessage("Booking form shared.");
+        return;
+      } catch (shareError) {
+        if (shareError instanceof Error && shareError.name === "AbortError") return;
+      }
+    }
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(bookingUrl);
+        setShareMessage("Booking link copied. You can now send it to customers.");
+        return;
+      }
+    } catch {
+      // Show the link below if clipboard access is unavailable.
+    }
+    setShareMessage(`Copy this booking link to share: ${bookingUrl}`);
+  };
+
   const today = new Date().toISOString().slice(0, 10);
 
   return (
@@ -441,6 +470,19 @@ function WeddingBookingPage() {
             )}
 
             <form className="bk-form" onSubmit={submitEmail} noValidate>
+              <div className="bk-share-bar">
+                <div className="bk-share-copy">
+                  <strong>Share this booking form</strong>
+                  <span>Send customers a direct link to complete their details.</span>
+                </div>
+                <button type="button" className="bk-btn" onClick={shareBookingForm}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v6h14v-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Share booking form
+                </button>
+              </div>
+              {shareMessage && <p className="bk-share-status" role="status">{shareMessage}</p>}
               <div className="bk-card">
                 <h2 className="bk-h">
                   <span className="bk-num">1</span>Couple’s details
