@@ -859,7 +859,10 @@ footer .brand-word{ font-size:16px; }
 .modal .modal-sub{font-size:14px;opacity:.7;margin:0 0 20px}
 .modal-close{position:absolute;top:14px;right:14px;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:inherit;opacity:.6}
 .modal-close:hover{opacity:1}
-.quote-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.quote-list{display:flex;flex-direction:column;gap:0;margin-bottom:20px}
+.quote-group{display:flex;flex-direction:column;gap:8px}
+.quote-group+.quote-group{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.quote-group-title{margin:0 0 2px;color:var(--gold-deep);font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;text-transform:uppercase}
 .quote-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(0,0,0,.14);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s;font-size:14px}
 .quote-item:hover{border-color:rgba(0,0,0,.4)}
 .quote-item.selected{background:rgba(232,160,32,.16);border-color:#e8a020}

@@ -9,3 +9,4 @@
 - [x] Refresh the wedding booking form with the BeyondStars palette and prepare PDFs for email and WhatsApp.
 - [ ] Enable and verify the separate booking reCAPTCHA before email or WhatsApp (blocked: the reCAPTCHA site and secret keys are not configured in the preview environment).
 - [x] Add a customer share button to the wedding-special booking form and verify link sharing on desktop and phone.
+- [x] Split the long general quotation choices into labeled groups with a thin divider in the existing popup.

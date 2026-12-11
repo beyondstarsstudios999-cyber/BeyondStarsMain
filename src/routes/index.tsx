@@ -361,6 +361,11 @@ const QUOTE_SERVICES: Array<[string, number, string?]> = [
   ["White Wedding Package 2 — 3 cameras, drone, 2 lights", 22000],
 ];
 
+const QUOTE_SERVICE_GROUPS = [
+  { title: "Design & Print", services: QUOTE_SERVICES.slice(0, 7) },
+  { title: "Photography, Film & Digital", services: QUOTE_SERVICES.slice(7) },
+];
+
 type Faq = { q: string; a: string };
 
 // The first four are always visible; the rest open under "View more questions".
@@ -488,17 +493,22 @@ function QuoteModal({ onClose, preselect }: { onClose: () => void; preselect?: s
         <h3 className="display">Get a quotation</h3>
         <p className="modal-sub">Tick what you need — your estimate adds up below, then send it straight to us.</p>
         <div className="quote-list">
-          {QUOTE_SERVICES.map(([label, price, suffix]) => (
-            <label key={label} className={selected.has(label) ? "quote-item selected" : "quote-item"}>
-              <span className="qi-label">
-                <input type="checkbox" checked={selected.has(label)} onChange={() => toggle(label)} />
-                {label}
-              </span>
-              <span className="qi-price">
-                {formatR(price)}
-                {suffix ?? ""}
-              </span>
-            </label>
+          {QUOTE_SERVICE_GROUPS.map((group) => (
+            <section className="quote-group" key={group.title} aria-label={group.title}>
+              <h4 className="quote-group-title">{group.title}</h4>
+              {group.services.map(([label, price, suffix]) => (
+                <label key={label} className={selected.has(label) ? "quote-item selected" : "quote-item"}>
+                  <span className="qi-label">
+                    <input type="checkbox" checked={selected.has(label)} onChange={() => toggle(label)} />
+                    {label}
+                  </span>
+                  <span className="qi-price">
+                    {formatR(price)}
+                    {suffix ?? ""}
+                  </span>
+                </label>
+              ))}
+            </section>
           ))}
         </div>
         <div className="quote-total">
