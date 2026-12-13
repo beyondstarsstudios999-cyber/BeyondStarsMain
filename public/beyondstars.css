@@ -1115,7 +1115,7 @@ nav.gallery-back a:hover{ text-decoration:underline; }
 
 /* Clients logo divider */
 .clients-divider {
-  background: var(--navy);
+  background: var(--navy) url('/assets/clients-bg.webp') center / cover no-repeat;
   color: var(--paper);
   padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 72px);
   border-top: 1px solid rgba(243, 238, 225, 0.12);
@@ -1127,6 +1127,16 @@ nav.gallery-back a:hover{ text-decoration:underline; }
 }
 .clients-divider .kicker {
   color: var(--gold);
+}
+.clients-heading {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto clamp(18px, 3vw, 34px);
+}
+.clients-heading img {
+  display: block;
+  width: clamp(250px, 40vw, 540px);
+  height: auto;
 }
 .clients-title {
   margin: 8px 0 clamp(22px, 3.4vw, 38px);
