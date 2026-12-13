@@ -834,20 +834,24 @@ function Index() {
 
         <section className="clients-divider" aria-labelledby="clients-title">
           <div className="wrap">
-            <span className="kicker">Our clients</span>
-            <h2 id="clients-title" className="clients-title">
-              Brands that trust BeyondStars
+            <h2 id="clients-title" className="clients-heading">
+              <img
+                src="/assets/clients-heading.svg"
+                alt="Our clients: brands that trust BeyondStars Studios"
+                width={3330}
+                height={864}
+              />
             </h2>
             <div className="clients-strip">
               <div className="clients-track">
                 <img
-                  src="/assets/our-clients-navy.png"
+                  src="/assets/clients-strip.webp"
                   alt="Logos of BeyondStars Studios clients: Kasie FM, TH, New Market Motor Co., 1010 Grilled Chicken, Little Dolphins Learning Centre, Munchie-Munchie the Puppet, EASY and Tlouco"
                   width={1514}
                   height={129}
                   loading="lazy"
                 />
-                <img src="/assets/our-clients-navy.png" alt="" aria-hidden="true" width={1514} height={129} loading="lazy" />
+                <img src="/assets/clients-strip.webp" alt="" aria-hidden="true" width={1514} height={129} loading="lazy" />
               </div>
             </div>
           </div>
