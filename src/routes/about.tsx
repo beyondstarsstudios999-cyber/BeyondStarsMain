@@ -172,10 +172,24 @@ function AboutPage() {
           </div>
         </section>
 
-        <section className="svc-section">
-          <div className="wrap ab-clients">
-            <h2 className="svc-h2 svc-h2-sm">Some of the clients we’ve worked with</h2>
-            <img src="/assets/our-clients.png" alt="Logos of BeyondStars Studios clients" loading="lazy" />
+        <section className="clients-divider clients-divider-about" aria-labelledby="about-clients-title">
+          <div className="wrap">
+            <span className="kicker">Our clients</span>
+            <h2 id="about-clients-title" className="clients-title">
+              Brands that trust BeyondStars
+            </h2>
+            <div className="clients-strip">
+              <div className="clients-track">
+                <img
+                  src="/assets/our-clients-navy.png"
+                  alt="Logos of BeyondStars Studios clients: Kasie FM, TH, New Market Motor Co., 1010 Grilled Chicken, Little Dolphins Learning Centre, Munchie-Munchie the Puppet, EASY and Tlouco"
+                  width={1514}
+                  height={129}
+                  loading="lazy"
+                />
+                <img src="/assets/our-clients-navy.png" alt="" aria-hidden="true" width={1514} height={129} loading="lazy" />
+              </div>
+            </div>
           </div>
         </section>
 
