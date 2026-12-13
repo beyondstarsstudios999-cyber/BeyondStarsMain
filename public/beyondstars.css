@@ -1115,30 +1115,90 @@ nav.gallery-back a:hover{ text-decoration:underline; }
 
 /* Clients logo divider */
 .clients-divider {
-  padding: 34px 0 0;
-  background: #ffffff;
+  background: var(--navy);
+  color: var(--paper);
+  padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 72px);
+  border-top: 1px solid rgba(243, 238, 225, 0.12);
+  border-bottom: 1px solid rgba(243, 238, 225, 0.12);
+  overflow: hidden;
 }
 .clients-divider .wrap {
+  text-align: center;
+}
+.clients-divider .kicker {
+  color: var(--gold);
+}
+.clients-title {
+  margin: 8px 0 clamp(22px, 3.4vw, 38px);
+  font-family: 'Anton', 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 46px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.clients-strip {
   display: flex;
   justify-content: center;
-  align-items: center;
 }
-.clients-divider img {
+.clients-track {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+}
+.clients-track img {
   display: block;
   width: 100%;
   max-width: 1200px;
   height: auto;
   margin: 0 auto;
-  object-fit: contain;
 }
-@media (max-width: 720px) {
-  .clients-divider {
-    padding: 22px 0 0;
+.clients-track img:nth-child(2) {
+  display: none;
+}
+@media (max-width: 960px) {
+  /* Logos get too small to read on phones, so the strip slides across instead */
+  .clients-strip {
+    justify-content: flex-start;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
   }
-  .clients-divider img {
-    max-width: 100%;
+  .clients-track {
+    width: max-content;
+    max-width: none;
+    animation: clients-slide 38s linear infinite;
+  }
+  .clients-track img {
+    width: auto;
+    max-width: none;
+    height: clamp(64px, 14vw, 96px);
+    margin: 0 clamp(28px, 6vw, 56px) 0 0;
+    flex: none;
+  }
+  .clients-track img:nth-child(2) {
+    display: block;
   }
 }
+@keyframes clients-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients-track {
+    animation: none;
+  }
+  .clients-strip {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 
 /* ---------- Graduation section ---------- */
 .graduation {
