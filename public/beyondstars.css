@@ -1115,11 +1115,9 @@ nav.gallery-back a:hover{ text-decoration:underline; }
 
 /* Clients logo divider */
 .clients-divider {
-  /* change the number below to make the space under the logos bigger or smaller */
-  --clients-space-after: clamp(72px, 10vw, 140px);
   background: var(--navy) url('/assets/clients-bg.webp') center / cover no-repeat;
   color: var(--paper);
-  padding: clamp(40px, 6vw, 72px) 0 var(--clients-space-after);
+  padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 72px);
   border-top: 1px solid rgba(243, 238, 225, 0.12);
   border-bottom: 1px solid rgba(243, 238, 225, 0.12);
   overflow: hidden;
@@ -2253,3 +2251,11 @@ html{ scroll-behavior:smooth; }
 }
 .ab-facts span{ font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-light); }
 .ab-facts b{ font-family:'Anton','Inter',sans-serif; font-weight:400; font-size:clamp(26px,3.4vw,40px); line-height:1.05; text-transform:uppercase; }
+
+/* Empty, clearly visible space after the clients logos.
+   Make --clients-gap bigger or smaller to change how tall it is. */
+.clients-spacer{
+  --clients-gap: clamp(64px, 10vw, 140px);
+  height: var(--clients-gap);
+  background: var(--paper);
+}
