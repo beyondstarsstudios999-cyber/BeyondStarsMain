@@ -857,6 +857,8 @@ function Index() {
           </div>
         </section>
 
+        <div className="clients-spacer" aria-hidden="true" />
+
         <section id="wedding" className="wedding">
           <div className="wrap">
             <div className="wedding-hero reveal">

@@ -197,6 +197,8 @@ function AboutPage() {
           </div>
         </section>
 
+        <div className="clients-spacer" aria-hidden="true" />
+
         <section className="ab-cta">
           <div className="wrap">
             <h2 className="svc-h2">Ready to start?</h2>
