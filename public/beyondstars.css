@@ -1115,9 +1115,11 @@ nav.gallery-back a:hover{ text-decoration:underline; }
 
 /* Clients logo divider */
 .clients-divider {
+  /* change the number below to make the space under the logos bigger or smaller */
+  --clients-space-after: clamp(72px, 10vw, 140px);
   background: var(--navy) url('/assets/clients-bg.webp') center / cover no-repeat;
   color: var(--paper);
-  padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(40px, 6vw, 72px) 0 var(--clients-space-after);
   border-top: 1px solid rgba(243, 238, 225, 0.12);
   border-bottom: 1px solid rgba(243, 238, 225, 0.12);
   overflow: hidden;
